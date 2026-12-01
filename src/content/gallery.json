@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "image": "/images/g1.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g2.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g3.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g4.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g5.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g6.jpg", "alt": "Момент в кофейне MERÀ" },
+    { "image": "/images/g7.jpg", "alt": "Момент в кофейне MERÀ" }
+  ]
+}

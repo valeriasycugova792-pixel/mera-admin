@@ -1,0 +1,455 @@
+/* =========================================================
+   MERÀ — общие стили: цвета, шрифты, кнопки, анимации
+   ========================================================= */
+
+:root {
+  /* цвета */
+  --bg: #090909;
+  --bg2: #111;
+  --card: #191919;
+  --cream: #f2f0ea;
+  --light: #e8e5de;
+  --paper: #faf8f3;
+  --tx: #f5f2ec;
+  --dk: #15110e;
+  --mut: #d3cdc3; /* второстепенный текст на тёмном фоне — светлее, чтобы читался */
+  --mut2: #cfc9bf;
+  --ink: #15110e; /* основной текст на светлом фоне */
+  --ink2: #15110e; /* второстепенный текст на светлом фоне — тоже тёмный */
+  --ink3: #15110e;
+  --cof: #79533d;
+  --acc: #9a6c4c;
+  --gold: #b69a79;
+  --olive: #8c9d72;
+  --accent-soft: #e9cfa8;
+
+  /* шрифты */
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* единая шкала размеров текста (плавно от телефона 360px до экрана 1900px) */
+  --fs-body: 16px; /* основной (наборный) текст — на всех экранах */
+  --fs-small: 15px; /* подписи под названиями */
+  --fs-label: 13px; /* надзаголовки КАПСОМ */
+  --fs-h1: clamp(46px, 33px + 3.4vw, 96px); /* первый экран */
+  --fs-display: clamp(36px, 29px + 1.9vw, 64px); /* крупные цитаты и заголовки страниц */
+  --fs-h2: clamp(36px, 29px + 1.9vw, 64px); /* заголовки блоков: 36 → 64 */
+  --fs-h3: clamp(25px, 22px + 0.6vw, 32px); /* заголовки карточек: 25 → 32 */
+
+  /* мягкие многослойные тени — как от естественного света сверху */
+  --shadow-card: 0 1px 2px rgba(36, 35, 33, 0.05), 0 10px 24px -12px rgba(36, 35, 33, 0.14),
+    0 32px 60px -36px rgba(36, 35, 33, 0.3);
+  --shadow-card-hover: 0 2px 4px rgba(36, 35, 33, 0.06), 0 16px 32px -14px rgba(36, 35, 33, 0.2),
+    0 44px 80px -40px rgba(36, 35, 33, 0.38);
+  --shadow-photo: 0 1px 2px rgba(43, 33, 27, 0.06), 0 24px 48px -32px rgba(43, 33, 27, 0.45);
+
+  /* единые отступы в заголовках */
+  --gap-eyebrow: 16px; /* надзаголовок → заголовок */
+  --gap-title: 20px; /* заголовок → текст */
+
+  /* ритм и сетка */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --pad: clamp(16px, 3.5vw, 48px); /* боковые поля */
+  --sec: clamp(96px, 70px + 7vw, 180px); /* отступ между экранами: 96 на телефоне → ~170 на ПК */
+  --hg: clamp(40px, 4vw, 52px); /* отступ от заголовка до контента */
+  --maxw: 1440px; /* контент шире — поля по бокам меньше (≈50px на ноутбуке) */
+  --header-h: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font: 400 var(--fs-body) / 1.65 var(--sans);
+  font-variant-numeric: lining-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.section {
+  padding-block: var(--sec);
+}
+
+/* светлые секции: мягкий блик света сверху слева и лёгкая тёплая тень в нижнем углу */
+.light {
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgba(255, 255, 255, 0.65), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(121, 83, 61, 0.07), transparent 70%),
+    var(--cream);
+  color: var(--dk);
+}
+
+.light2 {
+  background:
+    radial-gradient(ellipse 60% 45% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, rgba(121, 83, 61, 0.08), transparent 70%),
+    var(--light);
+  color: var(--dk);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- типографика ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* заголовок блока: один размер и один отступ до текста на всём сайте */
+.h2 {
+  margin-bottom: var(--gap-title);
+  font-size: var(--fs-h2);
+  letter-spacing: -0.005em;
+}
+
+.h2--caps {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* заголовок карточки: Капучино, Качество, Кофе… — везде одинаковый */
+.h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+
+.h2--center {
+  text-align: center;
+}
+
+/* надзаголовок КАПСОМ: на тёмном фоне — светлое золото, на светлом — тёмный кофейный */
+.eyebrow {
+  display: block;
+  margin-bottom: var(--gap-eyebrow);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4b58e;
+}
+
+.light .eyebrow,
+.light2 .eyebrow {
+  color: var(--cof);
+}
+
+/* текст под заголовком блока */
+.sub {
+  font-size: var(--fs-body);
+  color: var(--ink2);
+}
+
+.sign {
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--mut2);
+}
+
+.lnk {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  transition: color 0.3s;
+}
+
+.lnk:hover {
+  color: var(--gold);
+}
+
+.light .lnk,
+.light2 .lnk {
+  color: var(--cof);
+}
+
+.light .lnk:hover,
+.light2 .lnk:hover {
+  color: var(--acc);
+}
+
+/* ---------- кнопки ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 13px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 500 15px/1.2 var(--sans);
+  letter-spacing: 0.02em;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.35s var(--ease), color 0.35s, border-color 0.35s, transform 0.35s var(--ease);
+}
+
+/* блик, пробегающий по кнопке при наведении */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s var(--ease);
+}
+
+.btn:hover::after {
+  left: 130%;
+}
+
+.btn--primary {
+  background: var(--cof);
+  color: var(--tx);
+}
+
+.btn--primary:hover {
+  background: var(--acc);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  border-color: rgba(245, 242, 236, 0.45);
+  color: var(--tx);
+}
+
+.btn--ghost:hover {
+  background: rgba(245, 242, 236, 0.1);
+  transform: translateY(-2px);
+}
+
+.btn--olive {
+  padding: 14px 30px;
+  background: var(--olive);
+  color: #fff;
+  font-size: 15px;
+}
+
+.btn--olive:hover {
+  background: #7b8c62;
+  transform: translateY(-2px);
+}
+
+/* телефон: наборный текст чуть крупнее — читается без приближения */
+@media (max-width: 600px) {
+  :root {
+    --fs-body: 17px;
+    --fs-small: 15.5px;
+  }
+}
+
+/* ---------- появление при прокрутке ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.rv--left {
+  transform: translateX(-36px);
+}
+
+.rv--right {
+  transform: translateX(36px);
+}
+
+.rv--scale {
+  transform: scale(0.94) translateY(20px);
+}
+
+.rv.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* полоса прогресса прокрутки */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cof), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* для тех, кто отключил анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rv {
+    opacity: 1;
+    transform: none;
+  }}
+
+/* =========================================================
+   Токены и классы для блоков «О кофейне», «Небольшая пауза»
+   и «Наши фавориты» (новая версия этих блоков)
+   ========================================================= */
+:root {
+  --c-milk: #f5f0e8;
+  --c-oat: #e9e0d2;
+  --c-espresso: #1b1512;
+  --c-ink: #15110e;
+  --c-ink-soft: #15110e; /* второстепенный текст — тёмный, хорошо читается */
+  --c-cream: #f4ede3;
+  --c-cream-soft: #cbbfb1;
+  --c-accent: #7a4e33;
+  --c-caramel: #c4976c;
+  --c-line: rgba(43, 33, 27, 0.14);
+  --c-line-dark: rgba(244, 237, 227, 0.14);
+
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+  --fs-lead: clamp(17px, 16px + 0.3vw, 20px);
+  --lh-tight: 1.04;
+  --lh-heading: 1.12;
+  --ls-label: 0.18em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --section: var(--sec);
+  --head-gap: var(--hg);
+
+  --r-sm: 4px;
+  --shadow-photo-dark: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  --t-fast: 0.25s;
+  --t-base: 0.45s;
+  --t-slow: 0.9s;
+}
+
+.surface-oat {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(255, 249, 240, 0.55), transparent 62%),
+    var(--c-oat);
+  color: var(--c-ink);
+}
+
+.surface-oat .eyebrow {
+  color: var(--cof);
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+
+.text-soft {
+  color: var(--c-ink-soft);
+}
+
+/* шапка секции: заголовок слева, пояснение справа */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-8);
+  margin-bottom: var(--head-gap);
+}
+
+.section-head .h2 {
+  margin-bottom: 0;
+}
+
+.section-head .text-soft {
+  max-width: 34ch;
+}
+
+/* фото: сдержанное скругление и мягкая тень, лёгкий «наезд» при наведении */
+.photo {
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: var(--c-oat);
+  box-shadow: var(--shadow-photo);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.photo:hover img {
+  transform: scale(1.03);
+}
+
+/* на телефонах overflow-x у body не всегда держит страницу в ширину экрана: клипаем и у html */
+html {
+  overflow-x: clip;
+}

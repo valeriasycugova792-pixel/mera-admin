@@ -1,0 +1,2516 @@
+/* =========================================================
+   Компоненты админки: кнопки, карточки, списки, формы, панели.
+   Типографика и цвета берутся из токенов в admin.css (--a-fs-*, --a-ink, --a-soft…).
+   Свет: естественный, нейтральный. Свечение при нажатии мягкое, золотисто-кофейное, как на сайте.
+   ========================================================= */
+
+/* ---------- кнопки (дополняют .btn с сайта) ---------- */
+.adm .btn {
+  gap: 8px;
+  font-size: 15px;
+}
+
+.adm .btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.adm .btn--primary {
+  box-shadow: 0 10px 22px -10px rgba(121, 83, 61, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.adm .btn--primary:hover {
+  box-shadow: 0 14px 28px -10px rgba(121, 83, 61, 0.55), 0 0 0 4px rgba(154, 108, 76, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.adm .btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.adm .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 9px 20px;
+  font-size: 14px;
+}
+
+.btn--soft {
+  border-color: rgba(21, 17, 14, 0.16);
+  background: #fff;
+  color: var(--a-ink);
+  box-shadow: 0 1px 2px rgba(36, 30, 24, 0.06), 0 8px 18px -10px rgba(36, 30, 24, 0.2);
+}
+
+.btn--soft:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--cof);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(36, 30, 24, 0.05), 0 10px 24px rgba(36, 30, 24, 0.1), 0 0 0 4px rgba(170, 156, 138, 0.14);
+}
+
+.btn--ghost-dark {
+  border-color: rgba(121, 83, 61, 0.3);
+  color: var(--cof);
+}
+
+.btn--ghost-dark:hover {
+  background: rgba(121, 83, 61, 0.07);
+}
+
+.btn--danger {
+  background: #a8412a;
+  color: #fff;
+  box-shadow: 0 10px 22px -10px rgba(168, 65, 42, 0.7);
+}
+
+.btn--danger:hover {
+  background: #bb4e35;
+  transform: translateY(-2px);
+}
+
+.btn--danger-ghost {
+  border-color: rgba(168, 65, 42, 0.35);
+  background: transparent;
+  color: #a8412a;
+}
+
+.btn--danger-ghost:hover {
+  background: rgba(168, 65, 42, 0.08);
+}
+
+.adm-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cof);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.2s;
+}
+
+.adm-iconbtn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.adm-iconbtn:hover:not(:disabled) {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(36, 30, 24, 0.08), 0 6px 14px -6px rgba(36, 30, 24, 0.3);
+}
+
+.adm-iconbtn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.adm-iconbtn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.adm-iconbtn--danger {
+  color: #a8412a;
+}
+
+.adm-linkbtn {
+  margin-top: var(--a-s4);
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: 500 var(--a-fs-small) / 1.2 var(--sans);
+  color: var(--cof);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ---------- поверхности: тень падает вниз и не «съедается» белой обводкой ---------- */
+.adm-surface {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--a-shadow);
+}
+
+/* ---------- панель поиска и фильтров ---------- */
+.adm-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-s4);
+  padding: var(--a-s4);
+}
+
+.adm-toolbar__row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--a-s4) var(--a-s3);
+}
+
+/* все управляющие элементы в панели одной высоты (56px) */
+.adm-toolbar__row .adm-chip,
+.adm-toolbar__row .adm-sel select {
+  min-height: 56px;
+}
+
+.adm-fgroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-fgroup > span,
+.adm-sel > span {
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cof);
+}
+
+.adm-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 22px;
+  border: 1px solid rgba(21, 17, 14, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--cof);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+
+/* при нажатии: тонкая чёткая линия и рядом мягкое размытое свечение, светлое, без рыжего */
+.adm-search:focus-within {
+  border-color: var(--a-focus-line);
+  box-shadow: var(--a-focus-ring);
+}
+
+.adm-search svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.adm-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: 400 var(--a-fs-body) / 1.2 var(--sans);
+  color: var(--a-ink);
+}
+
+/* ряд пилюль всегда в одну строку и листается, если не помещается (ничего не «уходит» за край) */
+.adm-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  max-width: 100%;
+  margin: -8px -6px -4px;
+  padding: 8px 6px 14px; /* запас под свечение и тень пилюль */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.adm-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.adm-chips.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* мягкое затухание у края, за которым есть ещё пилюли */
+.adm-chips.fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+
+.adm-chips.fade-left {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent);
+}
+
+.adm-chips.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+}
+
+.adm-fgroup,
+.adm-toolbar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* группы фильтров не сжимаются: если не помещаются рядом, переносятся на новую строку */
+.adm-toolbar__row > * {
+  flex-shrink: 0;
+}
+
+.adm-chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.adm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid rgba(21, 17, 14, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  font: 500 var(--a-fs-small) / 1 var(--sans);
+  color: var(--a-ink);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.35s, transform 0.2s;
+}
+
+.adm-chip:hover {
+  border-color: var(--a-focus-line);
+  box-shadow: 0 0 0 4px rgba(170, 156, 138, 0.12);
+}
+
+.adm-chip:active {
+  transform: scale(0.97);
+}
+
+/* выбрано: цвет кофе и тихое свечение вокруг */
+.adm-chip.is-on {
+  border-color: var(--cof);
+  background: var(--cof);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(121, 83, 61, 0.12), 0 10px 24px -8px rgba(121, 83, 61, 0.55);
+}
+
+.adm-chip__n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(21, 17, 14, 0.07);
+  font: 600 12px/1 var(--sans);
+}
+
+.adm-chip.is-on .adm-chip__n {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.adm-chip svg {
+  width: 17px;
+  height: 17px;
+  color: #b8902f;
+}
+
+.adm-chip--star.is-on svg {
+  color: #f3d58a;
+}
+
+.adm-sel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adm-sel select {
+  min-height: 44px;
+  padding: 0 44px 0 20px;
+  border: 1px solid rgba(21, 17, 14, 0.16);
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2379533d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 16px;
+  font: 500 var(--a-fs-small) / 1 var(--sans);
+  color: var(--a-ink);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.adm-sel select:hover,
+.adm-sel select:focus {
+  outline: none;
+  border-color: var(--a-focus-line);
+  box-shadow: var(--a-focus-ring);
+}
+
+.adm-hintline {
+  margin: var(--a-s2) 4px 0;
+  font-size: var(--a-fs-small);
+  color: var(--a-soft);
+}
+
+.adm-hintline--inline {
+  margin: 0;
+}
+
+/* «Ничего не нашлось» отодвинуто от подсказки выше, внутри всё с нормальным воздухом */
+.adm-hintline + .adm-empty {
+  margin-top: var(--a-s5);
+}
+
+.adm-hintline + .adm-hintline {
+  margin-top: 8px;
+}
+
+.adm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--a-s2) var(--a-s3);
+  margin-bottom: var(--a-s4);
+}
+
+/* ---------- список меню ---------- */
+.adm-group {
+  margin-top: var(--a-s6);
+}
+
+/* название группы, под ним «N позиций», а дальше воздух до белой карточки */
+.adm-group__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+  padding-inline: 4px;
+}
+
+.adm-group__head span {
+  font-size: var(--a-fs-small);
+  line-height: 1.4;
+  color: var(--a-soft);
+}
+
+/* сегменты статуса: одинаковая ширина и отступы */
+.adm-seg {
+  display: inline-flex;
+  gap: 8px;
+  max-width: 100%;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(21, 17, 14, 0.07);
+  box-shadow: inset 0 1px 3px rgba(36, 30, 24, 0.12);
+}
+
+.adm-seg__item {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 152px;
+  min-height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: 500 var(--a-fs-small) / 1 var(--sans);
+  color: var(--a-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.35s, transform 0.2s;
+}
+
+.adm-seg__item span {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.adm-seg__item:hover:not(.is-on) {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.adm-seg__item:active {
+  transform: scale(0.97);
+}
+
+.adm-seg__item.is-on {
+  background: var(--cof);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(121, 83, 61, 0.1), 0 8px 20px -8px rgba(121, 83, 61, 0.6);
+}
+
+.adm-seg__item.is-on span {
+  opacity: 0.8;
+}
+
+.adm-list {
+  list-style: none;
+  padding: 8px 10px;
+}
+
+.adm-item {
+  display: flex;
+  align-items: center;
+  gap: var(--a-s2);
+  /* внутренний отступ большой: при наведении подсветка шире содержимого, вокруг текста много воздуха */
+  padding: 18px 28px;
+  border-radius: 16px;
+  transition: background 0.25s;
+}
+
+/* разделитель: прямая тонкая линия внутри строки (а не рамка по скруглённому краю), у наведённой строки линий нет */
+.adm-item {
+  position: relative;
+}
+
+.adm-item + .adm-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: var(--a-line);
+  transition: opacity 0.2s;
+}
+
+.adm-item:hover::before,
+.adm-item:hover + .adm-item::before {
+  opacity: 0;
+}
+
+.adm-item:hover {
+  background: rgba(21, 17, 14, 0.04);
+}
+
+/* скрытая позиция приглушена */
+.adm-item.is-hidden .adm-item__main,
+.adm-item.is-hidden .adm-item__price,
+.adm-item.is-hidden .adm-item__thumb {
+  opacity: 0.5;
+}
+
+/* одинаковая иконка-кружка у всех позиций */
+.adm-item__thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(21, 17, 14, 0.06);
+  color: var(--cof);
+}
+
+.adm-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adm-item__thumb svg {
+  width: 20px;
+  height: 20px;
+}
+
+.adm-item__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-item__main b {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: var(--a-fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.adm-item__main small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--a-fs-small);
+  line-height: 1.5;
+  color: var(--a-soft);
+}
+
+.adm-item__main em {
+  display: inline-block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cof);
+}
+
+/* цена: шрифт сайта (Manrope), не Cormorant */
+/* цена слева, ровной колонкой по левому краю у всех позиций, на одной линии с названием */
+.adm-item__price {
+  flex: none;
+  width: 104px;
+  text-align: left;
+  font-family: var(--sans);
+  font-size: var(--a-fs-body);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--a-ink);
+}
+
+.adm-star {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(21, 17, 14, 0.32);
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s, box-shadow 0.35s, transform 0.2s;
+}
+
+.adm-star svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  transform: translateY(0.8px); /* звезда визуально по центру круга */
+}
+
+.adm-star:hover {
+  color: #b8902f;
+  background: rgba(184, 144, 47, 0.1);
+}
+
+.adm-star:active {
+  transform: scale(0.9);
+}
+
+/* в избранном: золото с мягким свечением за звездой */
+.adm-star.is-on {
+  color: #c9a03c;
+  background: rgba(201, 160, 60, 0.14);
+  box-shadow: 0 0 0 4px rgba(201, 160, 60, 0.08), 0 6px 20px -4px rgba(201, 160, 60, 0.5);
+}
+
+.adm-item__move,
+.adm-item__act {
+  display: flex;
+  flex: none;
+}
+
+/* ---------- переключатель ---------- */
+.adm-switch {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.adm-switch__track {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(21, 17, 14, 0.22);
+  transition: background 0.3s var(--ease), box-shadow 0.35s;
+}
+
+.adm-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s var(--ease);
+}
+
+.adm-switch:active .adm-switch__thumb {
+  width: 26px;
+}
+
+/* включено: оливковый цвет сайта и тихое свечение под переключателем */
+.adm-switch.is-on .adm-switch__track {
+  background: var(--a-ok);
+  box-shadow: 0 0 0 4px rgba(111, 138, 85, 0.14), 0 6px 18px -4px rgba(111, 138, 85, 0.55);
+}
+
+.adm-switch.is-on .adm-switch__thumb {
+  transform: translateX(20px);
+}
+
+.adm-switch.is-on:active .adm-switch__thumb {
+  transform: translateX(16px);
+}
+
+.adm-switch:focus-visible .adm-switch__track {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.adm-switch__text b {
+  display: block;
+  font-size: var(--a-fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.adm-switch__text small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--a-fs-small);
+  line-height: 1.5;
+  color: var(--a-soft);
+}
+
+.adm-item__switch {
+  flex: none;
+  padding: 0 8px;
+}
+
+/* ---------- значки статуса ---------- */
+.adm-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: var(--a-fs-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.adm-badge--ok {
+  background: #e3ebd8;
+  color: #3b5522;
+}
+
+.adm-badge--info {
+  background: #ece4d6;
+  color: #5a4328;
+}
+
+.adm-badge--warn {
+  background: #f3e8c3;
+  color: #6a5010;
+}
+
+.adm-badge--muted,
+.adm-badge--neutral {
+  background: rgba(21, 17, 14, 0.08);
+  color: #4a4038;
+}
+
+/* ---------- боковая панель с формой ---------- */
+body.adm-locked {
+  overflow: hidden;
+}
+
+.adm-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(5, 5, 5, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: admFade 0.3s var(--ease);
+}
+
+.adm-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(580px, 100%);
+  height: 100%;
+  background: radial-gradient(ellipse 80% 24% at 30% 0%, rgba(255, 255, 255, 0.9), transparent 75%), #f4f1ea;
+  box-shadow: -24px 0 60px -20px rgba(0, 0, 0, 0.5);
+  color: var(--a-ink);
+  animation: admSlide 0.42s var(--ease);
+}
+
+.adm-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--a-s2);
+  padding: 32px 32px 24px;
+  border-bottom: 1px solid var(--a-line);
+}
+
+.adm-panel__head .eyebrow {
+  margin-bottom: 12px;
+}
+
+.adm-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 32px 40px;
+}
+
+.adm-panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 32px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--a-line);
+  background: #fff;
+  box-shadow: 0 -12px 28px -20px rgba(36, 30, 24, 0.35);
+}
+
+.adm-panel__del {
+  margin-right: auto;
+}
+
+.adm-panel__del svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes admSlide {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes admFade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- окно подтверждения ---------- */
+.adm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: admFade 0.25s var(--ease);
+}
+
+.adm-dialog {
+  width: min(460px, 100%);
+  padding: var(--a-s5) var(--a-s4) var(--a-s4);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6);
+  color: var(--a-ink);
+  animation: admPop 0.35s var(--ease);
+}
+
+.adm-dialog h2 {
+  margin-bottom: 16px;
+}
+
+.adm-dialog p {
+  font-size: var(--a-fs-body);
+  line-height: 1.6;
+  color: var(--a-soft);
+}
+
+.adm-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--a-s4);
+}
+
+@keyframes admPop {
+  from {
+    transform: scale(0.94) translateY(10px);
+    opacity: 0;
+  }
+}
+
+/* ---------- уведомления: слева внизу рабочей области, не закрывают «Сохранить» ---------- */
+.adm-toasts {
+  position: fixed;
+  left: 284px;
+  bottom: 24px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.adm-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 420px;
+  padding: 14px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: var(--a-black);
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.6);
+  font: 500 var(--a-fs-small) / 1.5 var(--sans);
+  color: var(--tx);
+  animation: admPop 0.4s var(--ease);
+}
+
+.adm-toast__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: #a9c58d;
+  box-shadow: 0 0 12px rgba(169, 197, 141, 0.8);
+}
+
+.adm-toast--error .adm-toast__dot {
+  background: #f0a58c;
+  box-shadow: 0 0 12px rgba(240, 165, 140, 0.8);
+}
+
+.adm-toast--info .adm-toast__dot {
+  background: #d4b58e;
+  box-shadow: 0 0 12px rgba(212, 181, 142, 0.8);
+}
+
+/* ---------- загрузка ---------- */
+.adm-boot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  min-height: 100vh;
+  background: var(--a-black);
+  font-size: var(--a-fs-body);
+  color: var(--mut);
+}
+
+.adm-boot__logo {
+  font-family: var(--serif);
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  color: var(--tx);
+}
+
+.adm-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(212, 181, 142, 0.25);
+  border-top-color: #d4b58e;
+  border-radius: 50%;
+  animation: admSpin 0.8s linear infinite;
+}
+
+@keyframes admSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- формы ---------- */
+.adm-f {
+  margin-bottom: 24px;
+}
+
+.adm-f__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: var(--a-fs-small);
+  font-weight: 600;
+  color: var(--a-ink);
+}
+
+.adm-f__label span {
+  color: #a8412a;
+}
+
+.adm-f__hint {
+  margin-top: 8px;
+  font-size: var(--a-fs-small);
+  line-height: 1.5;
+  color: var(--a-soft);
+}
+
+.adm-f__err {
+  margin-top: 8px;
+  font-size: var(--a-fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #a8412a;
+}
+
+.adm-input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: 1px solid rgba(21, 17, 14, 0.18);
+  border-radius: 14px;
+  background: #fff;
+  font: 400 var(--a-fs-body) / 1.5 var(--sans);
+  color: var(--a-ink);
+  transition: border-color 0.35s, box-shadow 0.35s;
+}
+
+textarea.adm-input {
+  resize: vertical;
+}
+
+.adm-input::placeholder {
+  color: rgba(21, 17, 14, 0.4);
+}
+
+/* поле в фокусе: чёткая тонкая линия и мягкое светлое свечение */
+.adm-input:focus {
+  outline: none;
+  border-color: var(--a-focus-line);
+  box-shadow: var(--a-focus-ring);
+}
+
+.adm-f.has-error .adm-input {
+  border-color: #c9674c;
+  background: #fffaf8;
+}
+
+.adm-select {
+  padding-right: 46px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2379533d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center / 18px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.adm-input-wrap {
+  position: relative;
+}
+
+.adm-input-wrap .adm-input {
+  padding-right: 52px;
+}
+
+.adm-input-suffix {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  font-weight: 600;
+  color: var(--cof);
+  pointer-events: none;
+}
+
+.adm-f-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--a-s3);
+}
+
+.adm-sw-group {
+  margin-bottom: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--a-shadow);
+}
+
+.adm-fav {
+  margin-bottom: 8px;
+  padding: 24px;
+  border: 1px dashed rgba(21, 17, 14, 0.25);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.35s;
+}
+
+.adm-fav.is-on {
+  border: 1px solid rgba(201, 160, 60, 0.5);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(201, 160, 60, 0.08), 0 18px 40px -20px rgba(201, 160, 60, 0.4);
+}
+
+.adm-fav__body {
+  margin-top: var(--a-s3);
+  padding-top: var(--a-s3);
+  border-top: 1px solid var(--a-line);
+}
+
+.adm-note {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #f3e8c3;
+  font-size: var(--a-fs-small);
+  line-height: 1.55;
+  color: #55400a;
+}
+
+/* выбор фото */
+.adm-drop {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  max-height: 320px;
+  border: 1.5px dashed rgba(21, 17, 14, 0.24);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.35s;
+}
+
+.adm-drop:hover,
+.adm-drop.is-over {
+  border-color: var(--a-focus-line);
+  background: #fff;
+  box-shadow: var(--a-focus-ring);
+}
+
+.adm-drop.has-img {
+  border: 0;
+  background: #e9e4da;
+  box-shadow: var(--a-shadow);
+}
+
+.adm-drop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* фото целиком (упаковка, товар): не обрезаем и оставляем воздух по краям */
+.adm-drop.is-contain {
+  background: radial-gradient(ellipse 80% 70% at 50% 35%, #fffdf9, #f2ede3 80%);
+}
+
+.adm-drop.is-contain img {
+  padding: 32px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.adm-drop__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: var(--a-s4);
+  border: 0;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.adm-drop__empty svg {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  color: var(--cof);
+}
+
+.adm-drop__empty b {
+  font-size: var(--a-fs-body);
+  font-weight: 600;
+  color: var(--a-ink);
+}
+
+.adm-drop__empty span {
+  font-size: var(--a-fs-small);
+  color: var(--a-soft);
+}
+
+.adm-img__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-s2);
+  margin-top: var(--a-s3);
+}
+
+.adm-pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+  max-height: 232px;
+  margin-top: var(--a-s3);
+  padding: 12px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 2px 6px rgba(36, 30, 24, 0.1);
+}
+
+.adm-pick__item {
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.3s;
+}
+
+.adm-pick__item:hover {
+  transform: scale(1.05);
+}
+
+.adm-pick__item.is-on {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(182, 154, 121, 0.25);
+}
+
+.adm-pick__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- галерея ---------- */
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--a-s5) var(--a-s3);
+  list-style: none;
+  padding: 0;
+}
+
+.adm-photo {
+  transition: transform 0.35s var(--ease), opacity 0.25s;
+}
+
+.adm-photo[draggable='true'] {
+  cursor: grab;
+}
+
+.adm-photo.is-drag {
+  opacity: 0.4;
+}
+
+.adm-photo.is-over {
+  transform: scale(1.04);
+}
+
+.adm-photo.is-over .adm-photo__img {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.adm-photo__img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 20px; /* как окошки галереи на сайте */
+  background: var(--light);
+  box-shadow: var(--a-shadow);
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.adm-photo:hover .adm-photo__img {
+  box-shadow: var(--a-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.adm-photo__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.adm-photo.is-hidden .adm-photo__img img {
+  filter: grayscale(0.85);
+  opacity: 0.5;
+}
+
+.adm-photo__num {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(5, 5, 5, 0.78);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  font: 600 13px/1 var(--sans);
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.adm-photo__tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.82);
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  color: #fff;
+}
+
+.adm-photo__tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.adm-photo:hover .adm-photo__tools,
+.adm-photo:focus-within .adm-photo__tools {
+  opacity: 1;
+  transform: none;
+}
+
+.adm-tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+  color: var(--cof);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.adm-tool:hover {
+  transform: scale(1.1);
+}
+
+.adm-tool svg {
+  width: 20px;
+  height: 20px;
+}
+
+.adm-tool--danger {
+  color: #a8412a;
+}
+
+.adm-photo__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-inline: 4px;
+  font-size: var(--a-fs-small);
+  font-weight: 500;
+}
+
+.adm-photo__foot > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adm-photo__move {
+  display: flex;
+  flex: none;
+}
+
+.adm-photo__move .adm-iconbtn {
+  width: 34px;
+  height: 34px;
+}
+
+/* ---------- акции ---------- */
+/* Cashback: тёмная карточка с мягким естественным светом, текст слева, упаковка справа */
+.adm-cashback {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  margin-bottom: var(--a-s6);
+  padding: clamp(36px, 5vw, 64px);
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 58% 90% at 8% -12%, rgba(255, 232, 208, 0.16), transparent 64%),
+    radial-gradient(ellipse 50% 70% at 100% 125%, rgba(255, 240, 224, 0.05), transparent 66%),
+    linear-gradient(180deg, #161412 0%, #080808 55%, #030303 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -26px 40px -26px rgba(0, 0, 0, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 24px 52px rgba(0, 0, 0, 0.26);
+  color: var(--tx);
+}
+
+.adm-cashback__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.adm-cashback .eyebrow {
+  margin-bottom: 16px;
+  color: #c6a370; /* золото чуть темнее и плотнее, чтобы не сливалось */
+}
+
+.adm-cashback h2 {
+  margin-bottom: 20px;
+}
+
+.adm-cashback p {
+  max-width: 46ch;
+  font-size: var(--a-fs-body);
+  line-height: 1.7;
+  color: var(--mut);
+}
+
+/* статус, кнопка и куда она ведёт: три коротких факта с воздухом между ними */
+.adm-cashback__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-s3) var(--a-s4);
+  margin: var(--a-s5) 0 var(--a-s5);
+}
+
+.adm-cashback__facts dt {
+  margin-bottom: 10px;
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c6a370;
+}
+
+.adm-cashback__facts dd {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  font-size: var(--a-fs-body);
+  font-weight: 500;
+  color: var(--tx);
+}
+
+.adm-cashback__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--a-s3);
+  overflow: hidden;
+  border-radius: 24px;
+  /* светлый молочный фон: белые промежутки между зёрнами сливаются с ним и не видны */
+  background: radial-gradient(ellipse 80% 70% at 50% 35%, #fffdf9, #f2ede3 80%);
+  /* естественные тени: тонкий контур света, мягкий объём внутри у нижнего края и глубокая тень снаружи */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -28px 44px -30px rgba(110, 82, 52, 0.22),
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 20px 40px rgba(0, 0, 0, 0.34);
+}
+
+/* естественные тени на молочном фоне: мягкая лежащая тень на поверхности под предметами и тень вправо-вниз, как при свете сверху слева */
+.adm-cashback__visual::after {
+  content: '';
+  position: absolute;
+  left: 10%;
+  right: 8%;
+  bottom: 9%;
+  height: 16%;
+  background: radial-gradient(ellipse 50% 50% at 48% 50%, rgba(86, 58, 34, 0.34), rgba(86, 58, 34, 0.12) 55%, transparent 78%);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+.adm-cashback__visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(10px 14px 12px rgba(70, 48, 28, 0.26)) drop-shadow(0 2px 3px rgba(70, 48, 28, 0.3));
+}
+
+/* кружок с процентом: чистый оливковый круг без лишнего свечения, цифра крупно, знак % мельче */
+.adm-cashback__badge {
+  z-index: 2;
+  position: absolute;
+  top: 42%;
+  right: 7%;
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 26%, 120px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.3), transparent 50%),
+    linear-gradient(150deg, #8aa46d, #5d7845);
+  /* без белой обводки: тонкая светлая линия внутри, блик сверху, объём снизу и естественная тень под кружком */
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.28),
+    inset 0 -10px 16px rgba(34, 52, 22, 0.24),
+    0 3px 5px rgba(34, 52, 22, 0.26),
+    0 18px 30px -8px rgba(34, 52, 22, 0.55);
+  color: #fff;
+}
+
+.adm-cashback__num {
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--sans);
+  font-size: clamp(34px, 3.2vw, 42px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.adm-cashback__num i {
+  margin: 3px 0 0 2px;
+  font-size: 0.5em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.adm-offers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-s4);
+  list-style: none;
+  padding: 0;
+}
+
+.adm-offercard {
+  display: flex;
+  align-items: stretch;
+  gap: var(--a-s4);
+  padding: 20px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--a-shadow);
+  transition: box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.adm-offers .adm-offercard:hover {
+  box-shadow: var(--a-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.adm-offercard.is-dim .adm-offercard__img,
+.adm-offercard.is-dim .adm-offercard__body {
+  opacity: 0.55;
+}
+
+.adm-offercard__img {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-start;
+  width: clamp(200px, 30%, 300px);
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e9e4da;
+  box-shadow: 0 0 0 1px rgba(36, 30, 24, 0.05), 0 8px 22px rgba(36, 30, 24, 0.12);
+}
+
+.adm-offercard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.adm-offercard__body {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.adm-offercard__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.adm-offercard__dates {
+  font-size: var(--a-fs-small);
+  color: var(--a-soft);
+}
+
+.adm-offercard__body > b {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--a-fs-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.adm-offercard__body p {
+  margin-top: 8px;
+  font-size: var(--a-fs-body);
+  line-height: 1.55;
+  color: var(--a-soft);
+}
+
+.adm-offercard__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.adm-offercard__cta {
+  font-size: var(--a-fs-small);
+  color: var(--cof);
+}
+
+.adm-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--cof);
+  font: 600 var(--a-fs-small) / 1 var(--sans);
+  color: #fff;
+}
+
+.adm-offercard__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.adm-offercard__act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.adm-preview {
+  margin-top: 8px;
+  padding-top: var(--a-s4);
+  border-top: 1px solid var(--a-line);
+}
+
+.adm-preview__label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cof);
+}
+
+.adm-offercard--preview {
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.adm-offercard--preview .adm-offercard__img {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.adm-offercard--preview .adm-offercard__body {
+  padding: 24px;
+}
+
+.adm-fake {
+  margin-top: 20px;
+  pointer-events: none;
+}
+
+/* ---------- SEO ---------- */
+.adm-seo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-s5);
+}
+
+.adm-seo {
+  padding: var(--a-s5) var(--a-s5) var(--a-s4);
+}
+
+.adm-seo__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--a-s4);
+  margin-bottom: var(--a-s4);
+}
+
+.adm-seo__head code {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(21, 17, 14, 0.07);
+  font: 600 13px/1.4 var(--sans);
+  color: var(--a-ink);
+}
+
+.adm-seo__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--a-s5);
+}
+
+.adm-seo__foot {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--a-s4);
+  padding-top: var(--a-s3);
+  border-top: 1px solid var(--a-line);
+}
+
+/* счётчик длины: тонкая полоска и спокойная подпись */
+.adm-counter {
+  margin: -8px 0 var(--a-s5);
+}
+
+.adm-counter__bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(21, 17, 14, 0.1);
+}
+
+.adm-counter__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s var(--ease), background 0.3s;
+}
+
+.adm-counter p {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px var(--a-s2);
+  margin-top: 12px;
+  font-size: var(--a-fs-small);
+  line-height: 1.5;
+}
+
+.adm-counter b {
+  font-weight: 600;
+  color: var(--a-ink);
+}
+
+.adm-counter span {
+  color: var(--a-soft);
+}
+
+.adm-counter--ok .adm-counter__bar i {
+  background: var(--a-ok);
+}
+
+.adm-counter--warn .adm-counter__bar i {
+  background: #c9a03c;
+}
+
+.adm-counter--bad .adm-counter__bar i {
+  background: #b5482c;
+}
+
+.adm-snippet__label {
+  display: block;
+  margin-bottom: var(--a-s2);
+  font-size: var(--a-fs-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--a-ink);
+}
+
+.adm-snippet__card {
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(36, 30, 24, 0.06), 0 16px 32px -18px rgba(36, 30, 24, 0.35);
+  border: 1px solid var(--a-line);
+  font-family: var(--sans);
+}
+
+.adm-snippet__url {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #3c4043;
+}
+
+.adm-snippet__url i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #15110e;
+  font: 600 13px/1 var(--serif);
+  font-style: normal;
+  color: #fff;
+}
+
+.adm-snippet__url em {
+  font-style: normal;
+  color: #5f6368;
+}
+
+.adm-snippet__title {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #1a0dab;
+  overflow-wrap: anywhere;
+}
+
+.adm-snippet__desc {
+  font-size: var(--a-fs-small);
+  line-height: 1.65;
+  color: #4d5156;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- адаптивность ---------- */
+@media (max-width: 1080px) {
+  .adm-toasts {
+    left: 112px;
+  }
+
+  .adm-seo__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .adm-offercard {
+    flex-wrap: wrap;
+  }
+
+  .adm-offercard__side {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--a-line);
+  }
+}
+
+@media (min-width: 921px) {
+  .adm-item__price {
+    order: -2;
+  }
+
+  .adm-item__thumb {
+    order: -1;
+  }
+}
+
+/* планшет и узкое окно: строка позиции в два яруса, название на всю ширину, управление под ним */
+@media (max-width: 920px) {
+  .adm-item {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding: 20px 8px;
+  }
+
+  .adm-item__main {
+    flex: 1 1 calc(100% - 68px);
+  }
+
+  .adm-item__price {
+    min-width: 0;
+    margin-left: 60px;
+    text-align: left;
+  }
+
+  .adm-item__switch {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .adm-toolbar {
+    padding: var(--a-s3);
+    gap: var(--a-s3);
+  }
+
+  /* категории и статусы в одну строку, которую можно листать пальцем */
+  .adm-chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--a-s3) * -1);
+    padding: 6px var(--a-s3) 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .adm-chip {
+    flex: none;
+  }
+
+  /* узкий экран: та же длинная капсула в одну строку, сегменты тоже капсулы (единая форма со всеми пилюлями) */
+  .adm-seg {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 999px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .adm-seg::-webkit-scrollbar {
+    display: none;
+  }
+
+  .adm-seg__item {
+    flex: 1 1 auto;
+    flex-direction: row;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .adm-seg__item span {
+    font-size: 12px;
+  }
+
+  .adm-bar .adm-chips {
+    margin-inline: calc(var(--pad) * -1);
+    padding-inline: var(--pad);
+    max-width: 100vw;
+  }
+
+  .adm-item {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding: 20px 8px;
+  }
+
+  .adm-item__main {
+    flex: 1 1 calc(100% - 68px);
+  }
+
+  .adm-item__price {
+    min-width: 0;
+    margin-left: 60px;
+    text-align: left;
+  }
+
+  .adm-item__switch {
+    margin-left: auto;
+  }
+
+  .adm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--a-s4) 14px;
+  }
+
+  .adm-photo__img {
+    border-radius: 16px;
+  }
+
+  .adm-offercard {
+    gap: var(--a-s2);
+    padding: 16px;
+  }
+
+  .adm-offercard__img {
+    width: 100%;
+    aspect-ratio: 6 / 5;
+  }
+
+  .adm-cashback {
+    grid-template-columns: 1fr;
+    gap: var(--a-s4);
+    padding: var(--a-s4) var(--a-s3);
+    border-radius: 22px;
+  }
+
+  .adm-cashback .btn {
+    width: 100%;
+  }
+
+  .adm-seo {
+    padding: var(--a-s4) var(--a-s3) var(--a-s3);
+  }
+
+  .adm-panel {
+    width: 100%;
+  }
+
+  .adm-panel__head,
+  .adm-panel__body,
+  .adm-panel__foot {
+    padding-inline: 20px;
+  }
+
+  .adm-panel__foot .btn {
+    flex: 1;
+  }
+
+  .adm-panel__foot .adm-panel__del {
+    flex: none;
+  }
+
+  .adm-f-row {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-toasts {
+    right: 16px;
+    left: 16px;
+    bottom: 92px;
+  }
+
+  .adm-dialog__actions .btn {
+    flex: 1;
+  }
+}
+
+/* на устройствах без мыши кнопки на фото видны всегда */
+@media (hover: none) {
+  .adm-photo__tools {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-offers .adm-offercard:hover,
+  .adm-photo:hover .adm-photo__img {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Десктоп (от 921px): карточка Cashback
+   Крупный заголовок, спокойные отступы, картинка занимает почти всю правую часть карточки
+   ========================================================= */
+@media (min-width: 921px) {
+  .adm-cashback {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  .adm-cashback__text {
+    justify-content: center;
+    padding: 64px 40px 64px 64px;
+  }
+
+  .adm-cashback .eyebrow {
+    margin-bottom: 20px;
+  }
+
+  /* заголовок карточки заметно крупнее остальных заголовков блоков */
+  .adm-cashback h2 {
+    margin-bottom: 24px;
+    font-size: clamp(40px, 3.6vw, 52px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .adm-cashback p {
+    max-width: 40ch;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  /* факты: статус и кнопка в одной строке, «Куда ведёт» сразу под ними, без лишнего разрыва */
+  .adm-cashback__facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 22px 48px;
+    margin: 32px 0 36px;
+  }
+
+  .adm-cashback__facts > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .adm-cashback__visual {
+    aspect-ratio: auto;
+    min-height: 420px;
+    margin: 20px 20px 20px 0;
+    padding: 12px;
+  }
+
+  .adm-cashback__visual img {
+    transform: scale(1.1);
+    transform-origin: 50% 58%;
+  }
+
+  /* тень на поверхности ровно под основанием предметов */
+  .adm-cashback__visual::after {
+    left: 14%;
+    right: 12%;
+    bottom: 21%;
+    height: 9%;
+  }
+}
+
+/* ================= Cashback: в стилистике сайта (светлая карточка, оливковые 10%, спокойные шрифты) ================= */
+.adm .adm-cashback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(32px, 4vw, 56px);
+  border: 1px solid rgba(36, 35, 33, 0.06);
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 0%, rgba(255, 255, 255, 0.7), transparent 65%),
+    linear-gradient(135deg, #f1ece1, #ddd5c4);
+  box-shadow: 0 40px 80px -50px rgba(36, 35, 33, 0.45);
+  color: var(--a-ink);
+}
+
+.adm .adm-cashback__text {
+  padding: 0;
+  justify-content: center;
+}
+
+.adm .adm-cashback .eyebrow {
+  margin-bottom: 8px;
+  color: var(--cof);
+}
+
+/* заголовок как «CASHBACK» на сайте: тот же шрифт с засечками и разрядка */
+.adm .adm-cashback h2 {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--a-ink);
+}
+
+.adm .adm-cashback__big {
+  display: block;
+  margin: 0 0 12px;
+}
+
+.adm .adm-cashback__big b {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: clamp(84px, 9vw, 128px);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: #7c8f62;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: none;
+}
+
+.adm .adm-cashback__big b i {
+  margin: 0;
+  font-size: 1em;
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.adm .adm-cashback p {
+  max-width: 40ch;
+  margin-bottom: 0;
+  font-size: var(--a-fs-body);
+  line-height: 1.65;
+  color: var(--a-soft);
+}
+
+.adm .adm-cashback__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 36px;
+  margin: var(--a-s4) 0 var(--a-s4);
+  padding-top: var(--a-s3);
+  border-top: 1px solid rgba(36, 35, 33, 0.12);
+}
+
+.adm .adm-cashback__facts > div:last-child {
+  grid-column: auto;
+}
+
+.adm .adm-cashback__facts dt {
+  margin-bottom: 8px;
+  font-size: var(--a-fs-label);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--a-soft);
+}
+
+.adm .adm-cashback__facts dd {
+  font-size: var(--a-fs-body);
+  font-weight: 500;
+  color: var(--a-ink);
+}
+
+/* картинка без рамки и увеличений: предметы на светлой карточке, за ними мягкое оливковое свечение */
+.adm .adm-cashback__visual {
+  position: relative;
+  display: block;
+  aspect-ratio: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.adm .adm-cashback__visual::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 105%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 157, 114, 0.5), rgba(140, 157, 114, 0.18) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.adm .adm-cashback__visual::after {
+  display: none;
+}
+
+.adm .adm-cashback__visual img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: normal;
+  transform: none;
+  filter: drop-shadow(0 18px 18px rgba(36, 35, 33, 0.22));
+  animation: none;
+}
+
+.adm .adm-cashback__badge {
+  top: 8%;
+  right: 4%;
+  width: clamp(76px, 20%, 100px);
+  background: #8c9d72;
+  box-shadow: 0 14px 28px -8px rgba(60, 76, 44, 0.5);
+}
+
+.adm .adm-cashback__badge::after {
+  display: none;
+}
+
+.adm .adm-cashback__num {
+  font-family: var(--serif);
+  font-size: clamp(30px, 2.8vw, 38px);
+  font-weight: 500;
+}
+
+.adm .adm-cashback::before {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .adm .adm-cashback {
+    grid-template-columns: 1fr;
+  }
+
+  .adm .adm-cashback__visual {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
+/* карточки акций: лёгкий подъём при наведении */
+.adm .adm-offercard {
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.adm .adm-offercard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(36, 30, 24, 0.14);
+}
+
+/* ================= Cashback: строка фактов, анимация света и кружка ================= */
+.adm .adm-cashback {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 0 clamp(24px, 4vw, 56px);
+}
+
+.adm .adm-cashback__text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.adm .adm-cashback__visual {
+  grid-column: 2;
+  grid-row: 1;
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+
+/* четыре факта в одну линию, между ними свободное место */
+.adm .adm-cashback__facts {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px clamp(24px, 4vw, 64px);
+  margin: clamp(28px, 3.4vw, 44px) 0 0;
+  padding-top: clamp(22px, 2.6vw, 30px);
+  border-top: 1px solid rgba(36, 35, 33, 0.14);
+}
+
+.adm .adm-cashback__facts > div {
+  min-width: 0;
+}
+
+.adm .adm-cashback__edit {
+  margin-left: auto;
+}
+
+/* салатовое свечение за картинкой «приближается» из глубины, становится ярче и дальше дышит */
+.adm .adm-cashback__visual::before {
+  width: 125%;
+  background: radial-gradient(circle, rgba(132, 156, 100, 0.78), rgba(140, 163, 108, 0.32) 45%, transparent 70%);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  animation:
+    cbGlowIn 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both,
+    cbGlowBreath 7s ease-in-out 2.4s infinite alternate;
+}
+
+@keyframes cbGlowIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes cbGlowBreath {
+  from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1.12); opacity: 0.88; }
+}
+
+/* пачка и стакан мягко «парят», как на сайте */
+.adm .adm-cashback__visual img {
+  animation: cbFloat 6s ease-in-out infinite;
+}
+
+@keyframes cbFloat {
+  50% { transform: translateY(-10px); }
+}
+
+/* кружок: появляется с пружинкой, цифра досчитывается до значения, вокруг мягкими волнами расходится кольцо */
+.adm .adm-cashback__badge {
+  animation: cbPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+}
+
+@keyframes cbPop {
+  from { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.adm .adm-cashback__badge::after {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(140, 157, 114, 0.7);
+  animation: cbRing 3.2s ease-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes cbRing {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.55); opacity: 0; }
+}
+
+.adm .adm-cashback__num {
+  font-variant-numeric: tabular-nums lining-nums;
+  min-width: 2ch;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm .adm-cashback__visual::before,
+  .adm .adm-cashback__visual img,
+  .adm .adm-cashback__badge,
+  .adm .adm-cashback__badge::after {
+    animation: none;
+  }
+
+  .adm .adm-cashback__visual::before {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 920px) {
+  .adm .adm-cashback {
+    grid-template-columns: 1fr;
+  }
+
+  .adm .adm-cashback__text,
+  .adm .adm-cashback__visual,
+  .adm .adm-cashback__facts {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .adm .adm-cashback__visual {
+    margin-top: 32px;
+  }
+
+  .adm .adm-cashback__facts {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .adm .adm-cashback__edit {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .adm .adm-cashback__edit .btn {
+    width: 100%;
+  }
+}
+
+/* Cashback: картинка не уплывает вверх, а чуть выдвигается вперёд; кружок стоит внизу у пачки */
+@keyframes cbFloat {
+  50% { transform: scale(1.035) translateY(4px); }
+}
+
+.adm .adm-cashback__visual img {
+  transform-origin: 50% 70%;
+}
+
+.adm .adm-cashback__badge {
+  top: auto;
+  bottom: 16%;
+  right: 2%;
+}
+
+/* «Изменить» стоит на одной линии с текстом «Контакты на главной», карандаш чуть левее */
+.adm .adm-cashback__edit {
+  margin-bottom: -10px;
+}
+
+.adm .adm-cashback__edit .btn {
+  gap: 10px;
+  padding-left: 20px;
+  padding-right: 30px;
+}
+
+/* «Изменить»: нижний край кнопки ровно по низу строки «Контакты на главной» */
+.adm .adm-cashback__edit {
+  margin-bottom: 0;
+}
+
+/* салатовый фон за картинкой отдельно приближается и отдаляется, при этом от светлого переходит к насыщенному зелёному */
+.adm .adm-cashback__visual::before {
+  background: radial-gradient(circle, rgba(104, 150, 62, 0.95), rgba(120, 164, 78, 0.42) 46%, transparent 70%);
+  opacity: 0;
+  animation:
+    cbGlowIn 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both,
+    cbGlowPulse 4.8s ease-in-out 2s infinite alternate;
+}
+
+@keyframes cbGlowPulse {
+  from {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.82);
+    filter: saturate(0.45) brightness(1.2);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.14);
+    filter: saturate(1.35) brightness(1);
+  }
+}
+
+/* салатовый светлее и мягче; приближение и отдаление остаются */
+.adm .adm-cashback__visual::before {
+  background: radial-gradient(circle, rgba(150, 186, 112, 0.7), rgba(160, 193, 124, 0.3) 46%, transparent 70%);
+}
+
+@keyframes cbGlowPulse {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.82);
+    filter: saturate(0.6) brightness(1.15);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.14);
+    filter: saturate(1) brightness(1.05);
+  }
+}

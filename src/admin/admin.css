@@ -1,0 +1,1183 @@
+/* =========================================================
+   Админка MERÀ: каркас, вход, главная.
+   Берём переменные сайта из global.css (--cof, --gold, --serif, --sans, .btn, .eyebrow).
+   Все классы начинаются с adm-, чтобы не задеть публичные страницы.
+
+   ЕДИНАЯ ТИПОГРАФИКА (везде одинаково):
+   · заголовок страницы  — Cormorant, --a-fs-h1
+   · заголовок блока     — Cormorant, --a-fs-h2
+   · подзаголовок        — Manrope, --a-fs-lead
+   · основной текст      — Manrope, --a-fs-body
+   · мелкий текст        — Manrope, --a-fs-small
+   · цифры               — Manrope (как на сайте), не Cormorant
+   ========================================================= */
+
+.adm {
+  /* шрифты */
+  --a-fs-h1: var(--fs-h2);
+  --a-fs-h2: 22px;
+  --a-fs-lead: 18px;
+  --a-fs-body: 16px;
+  --a-fs-small: 14.5px;
+  --a-fs-label: 12px;
+
+  /* цвета: естественные, без рыжего */
+  --a-bg: #efebe3;
+  --a-ink: #15110e;
+  --a-soft: #4a4038;
+  --a-line: rgba(21, 17, 14, 0.1);
+  --a-black: #050505;
+  --a-ok: #6f8a55;
+  --a-gold: #b69a79;
+
+  /* тени: мягкие, падают вниз, без белой обводки, чтобы тень не «съедалась» */
+  --a-shadow: 0 0 0 1px rgba(36, 30, 24, 0.04), 0 2px 6px rgba(36, 30, 24, 0.04), 0 12px 32px rgba(36, 30, 24, 0.08);
+  --a-shadow-hover: 0 0 0 1px rgba(36, 30, 24, 0.05), 0 4px 10px rgba(36, 30, 24, 0.06), 0 18px 44px rgba(36, 30, 24, 0.13);
+
+  /* свечение при нажатии: светлое, серо-бежевое, без рыжего */
+  --a-focus-line: rgba(150, 136, 118, 0.75);
+  --a-focus-ring: 0 0 0 4px rgba(170, 156, 138, 0.16), 0 8px 28px rgba(170, 156, 138, 0.3);
+
+  /* отступы */
+  --a-s1: 8px;
+  --a-s2: 16px;
+  --a-s3: 24px;
+  --a-s4: 32px;
+  --a-s5: 48px;
+  --a-s6: 64px;
+  --a-s7: 96px;
+
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--a-black);
+  font-size: var(--a-fs-body);
+}
+
+/* цифры во всей админке: шрифт сайта Manrope, ровные */
+.adm,
+.adm * {
+  font-variant-numeric: lining-nums;
+}
+
+.adm-logo {
+  display: block;
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--tx);
+}
+
+.adm-logo small {
+  display: block;
+  margin-top: 12px;
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--a-gold);
+}
+
+/* ---------- боковая панель: почти чёрная ---------- */
+.adm-side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--a-s5);
+  height: 100vh;
+  height: 100dvh;
+  padding: 40px 20px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  background:
+    radial-gradient(ellipse 130% 30% at 20% 0%, rgba(255, 250, 242, 0.1), transparent 72%),
+    radial-gradient(ellipse 120% 25% at 80% 100%, rgba(255, 250, 242, 0.04), transparent 70%),
+    var(--a-black);
+}
+
+.adm-side .adm-logo {
+  padding-inline: 16px;
+}
+
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* подсветка соседних пунктов не заходит друг на друга */
+}
+
+.adm-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: var(--a-fs-body);
+  font-weight: 500;
+  color: var(--mut);
+  transition: background 0.3s var(--ease), color 0.3s, box-shadow 0.3s;
+}
+
+.adm-nav__link svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.adm-nav__link:hover {
+  color: var(--tx);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* выбранный раздел: светлая «таблетка» с тонкой золотой окантовкой и мягким светом */
+.adm-nav__link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(182, 154, 121, 0.45), 0 4px 14px -8px rgba(182, 154, 121, 0.4);
+}
+
+.adm-nav__link.active svg {
+  color: #d4b58e;
+}
+
+.adm-side__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adm-side__site,
+.adm-side__out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: var(--a-fs-small);
+  color: var(--mut);
+  cursor: pointer;
+  transition: color 0.3s, background 0.3s;
+}
+
+.adm-side__site svg,
+.adm-side__out svg {
+  width: 18px;
+  height: 18px;
+}
+
+.adm-side__site:hover,
+.adm-side__out:hover {
+  color: var(--tx);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.adm-side__user {
+  padding: 8px 16px 0;
+  font-size: 13px;
+  color: var(--mut2);
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-top {
+  display: none;
+}
+
+/* ---------- рабочая область: естественный рассеянный свет ---------- */
+.adm-main {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--a-ink);
+  background:
+    radial-gradient(ellipse 70% 38% at 18% 0%, rgba(255, 255, 255, 0.85), transparent 72%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 255, 255, 0.45), transparent 70%),
+    var(--a-bg);
+}
+
+.adm-demo {
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--a-line);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.adm-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 88px) var(--pad) 128px;
+}
+
+/* ---------- заголовок страницы: один вид везде ---------- */
+.adm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--a-s3) var(--a-s5);
+  margin-bottom: var(--a-s5);
+}
+
+/* надзаголовки: плотнее, чем на сайте, чтобы буквы не разъезжались */
+.adm .eyebrow,
+.adm-login .eyebrow {
+  letter-spacing: 0.12em;
+}
+
+.adm-head .eyebrow {
+  margin-bottom: 20px;
+}
+
+/* цифра в «Раздел 01»: обычная, плотная, шрифт сайта */
+.eyebrow__num {
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.adm-title {
+  font-family: var(--serif);
+  font-size: var(--a-fs-h1);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+
+.adm-title em {
+  font-style: italic;
+  color: var(--acc);
+}
+
+.adm-lead {
+  max-width: 48ch;
+  margin-top: 24px;
+  font-family: var(--sans);
+  font-size: var(--a-fs-lead);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--a-soft);
+}
+
+/* заголовки блоков: один шрифт (Manrope) и один размер на всех страницах */
+.adm h2,
+.adm-row__body b {
+  font-family: var(--sans);
+  font-size: var(--a-fs-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- главная ---------- */
+.adm-hello {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--a-s5);
+  margin-bottom: var(--a-s2);
+}
+
+.adm-hello .adm-head {
+  margin-bottom: 0;
+}
+
+.adm-hello__photo {
+  flex: none;
+  width: 184px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 92px 92px 20px 20px; /* арка, как фото в галерее сайта */
+  box-shadow: var(--a-shadow);
+}
+
+.adm-hello__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* сводка: почти чёрная панель с мягким светом сверху */
+.adm-stats {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--a-s5);
+  overflow: hidden;
+  border-radius: 24px;
+  /* почти чёрная панель: сверху светлее, внизу глубже, слева сверху лёгкое молочно-персиковое свечение */
+  background:
+    radial-gradient(ellipse 58% 95% at 8% -12%, rgba(255, 232, 208, 0.16), transparent 64%),
+    radial-gradient(ellipse 45% 70% at 100% 125%, rgba(255, 240, 224, 0.05), transparent 66%),
+    linear-gradient(180deg, #161412 0%, #080808 55%, #030303 100%);
+  /* один мягкий край и внутренний объём, без двойной рамки */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -22px 34px -22px rgba(0, 0, 0, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 24px 52px rgba(0, 0, 0, 0.26);
+  color: var(--tx);
+}
+
+.adm-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 44px 36px 40px;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.35s var(--ease);
+}
+
+.adm-stat:first-child {
+  border-left: 0;
+}
+
+.adm-stat:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adm-stat b {
+  font-family: var(--sans);
+  font-size: clamp(44px, 4.4vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.adm-stat span {
+  margin-top: 20px;
+  font-size: var(--a-fs-body);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--tx);
+}
+
+.adm-stat small {
+  margin-top: 8px;
+  font-size: var(--a-fs-small);
+  color: #d4b58e;
+}
+
+.adm-stat__arrow {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 20px;
+  height: 20px;
+  color: var(--mut);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s var(--ease);
+}
+
+.adm-stat:hover .adm-stat__arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* быстрые кнопки: с большим отступом от сводки и друг от друга */
+.adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--a-s3);
+  margin-top: var(--a-s6);
+}
+
+.adm-notes {
+  margin-top: var(--a-s6);
+  padding: 32px 36px;
+  border: 1px solid rgba(182, 154, 121, 0.4);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--a-shadow);
+}
+
+.adm-notes h2 {
+  margin-bottom: var(--a-s2);
+}
+
+.adm-notes ul {
+  list-style: none;
+  padding: 0;
+}
+
+.adm-notes li + li {
+  border-top: 1px solid var(--a-line);
+}
+
+.adm-notes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--a-s2);
+  padding: 14px 0;
+  font-size: var(--a-fs-body);
+  line-height: 1.5;
+}
+
+.adm-notes a:hover {
+  color: var(--cof);
+}
+
+.adm-notes svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* разделы: номер и название на одной линии, спокойные большие отступы */
+.adm-rows {
+  list-style: none;
+  margin-top: var(--a-s7);
+  padding: 0;
+  border-top: 1px solid var(--a-line);
+}
+
+.adm-rows li {
+  border-bottom: 1px solid var(--a-line);
+}
+
+.adm-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px; /* название и подзаголовок чуть правее номера */
+  /* белая область при наведении шире текста: между номером и краем остаётся воздух,
+     а сам текст стоит там же, где стоял (отрицательный отступ компенсирует внутренний) */
+  margin-inline: -32px;
+  padding: 36px 48px;
+  border-radius: 20px;
+  transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.adm-row:hover {
+  background: #fff;
+  box-shadow: var(--a-shadow);
+}
+
+/* номер — мелкая подпись шрифтом сайта, по высоте строго по центру строки заголовка */
+.adm-row__num {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: calc((var(--a-fs-h2) * 1.3 - 44px) / 2); /* центр круга на одной линии с названием */
+  border-radius: 50%;
+  /* стекло как в Figma: полупрозрачная белая заливка, размытие фона, кромка почти не видна */
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 6px 18px rgba(36, 30, 24, 0.12);
+  font: 600 14px/1 var(--sans);
+  letter-spacing: 0;
+  color: var(--a-ink);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+/* мягкая естественная тень на поверхности под кругом */
+.adm-row__num::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -6px;
+  z-index: -1;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(36, 30, 24, 0.14);
+  filter: blur(7px);
+}
+
+/* при наведении: тот же коричневый, что у кнопки «Добавить позицию» */
+.adm-row:hover .adm-row__num {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--cof);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px -8px rgba(121, 83, 61, 0.6);
+}
+
+.adm-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-row__body b {
+  display: block;
+}
+
+.adm-row__body small {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--a-fs-small);
+  line-height: 1.55;
+  color: var(--a-soft);
+}
+
+.adm-row__arrow {
+  flex: none;
+  align-self: center;
+  width: 24px;
+  height: 24px;
+  color: var(--cof);
+  transition: transform 0.35s var(--ease);
+}
+
+.adm-row:hover .adm-row__arrow {
+  transform: translateX(6px);
+}
+
+/* последние изменения */
+.adm-recent {
+  margin-top: var(--a-s7);
+}
+
+.adm-recent h2 {
+  margin-bottom: var(--a-s3);
+}
+
+.adm-recent ul {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--a-line);
+}
+
+.adm-recent li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px var(--a-s3);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--a-line);
+  font-size: var(--a-fs-body);
+  line-height: 1.5;
+}
+
+.adm-recent li b {
+  font-family: var(--sans);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.adm-recent small {
+  font-size: var(--a-fs-small);
+  color: var(--a-soft);
+}
+
+.adm-recent__empty {
+  font-size: var(--a-fs-body);
+  line-height: 1.6;
+  color: var(--a-soft);
+}
+
+/* пустое состояние */
+.adm-empty {
+  padding: clamp(48px, 7vw, 80px) var(--a-s3);
+  border: 1px dashed rgba(21, 17, 14, 0.25);
+  border-radius: 20px;
+  text-align: center;
+  font-size: var(--a-fs-body);
+  line-height: 1.6;
+  color: var(--a-soft);
+}
+
+.adm-empty__title {
+  margin-bottom: 16px;
+  font-family: var(--sans);
+  font-size: var(--a-fs-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--a-ink);
+}
+
+.adm-empty__action {
+  margin-top: var(--a-s4);
+}
+
+/* ---------- поля входа (тёмные) ---------- */
+.adm-field {
+  margin-bottom: 20px;
+}
+
+.adm-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--a-fs-small);
+  font-weight: 600;
+}
+
+.adm-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 1px solid rgba(245, 242, 236, 0.22);
+  border-radius: 14px;
+  background: rgba(245, 242, 236, 0.06);
+  font: 400 var(--a-fs-body) / 1.2 var(--sans);
+  color: var(--tx);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.adm-field input::placeholder {
+  color: rgba(245, 242, 236, 0.45);
+}
+
+.adm-field input:focus {
+  outline: none;
+  border-color: rgba(245, 242, 236, 0.5);
+  box-shadow: 0 0 0 4px rgba(245, 242, 236, 0.08), 0 8px 28px rgba(245, 242, 236, 0.12);
+}
+
+.adm-field.has-error input {
+  border-color: #e0937a;
+}
+
+.adm-field__err {
+  margin-top: 8px;
+  font-size: var(--a-fs-small);
+  line-height: 1.4;
+  color: #f0a58c;
+}
+
+.adm-field__pass {
+  position: relative;
+}
+
+.adm-field__pass input {
+  padding-right: 56px;
+}
+
+.adm-field__eye {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.3s, background 0.3s;
+}
+
+.adm-field__eye:hover {
+  color: var(--tx);
+  background: rgba(245, 242, 236, 0.08);
+}
+
+.adm-field__eye svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- экран входа ---------- */
+.adm-login {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px var(--pad);
+  background: var(--a-black);
+  font-size: var(--a-fs-body);
+}
+
+.adm-login__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.adm-login__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px);
+  transform: scale(1.03);
+}
+
+.adm-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(5, 5, 5, 0.5), transparent 80%),
+    linear-gradient(rgba(5, 5, 5, 0.74), rgba(5, 5, 5, 0.62) 40%, rgba(5, 5, 5, 0.95));
+}
+
+.adm-login__card {
+  width: min(440px, 100%);
+  padding: clamp(32px, 5vw, 48px);
+  border: 1px solid rgba(245, 242, 236, 0.14);
+  border-radius: 24px;
+  background: rgba(8, 8, 8, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
+  color: var(--tx);
+}
+
+.adm-login__logo {
+  margin-bottom: 32px;
+  font-family: var(--serif);
+  font-size: 28px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.adm-login .eyebrow {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.adm-login__title {
+  margin-bottom: 20px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 28px + 1vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.adm-login__title em {
+  font-style: italic;
+  color: #d4b58e;
+}
+
+.adm-login__text {
+  margin-bottom: 36px;
+  font-size: var(--a-fs-body);
+  line-height: 1.6;
+  text-align: center;
+  color: var(--mut);
+}
+
+.adm-login__error {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(224, 147, 122, 0.14);
+  font-size: var(--a-fs-small);
+  line-height: 1.4;
+  color: #f4b49f;
+}
+
+.adm-login__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.adm-login__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.adm-login__note {
+  margin-top: 28px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--mut2);
+  opacity: 0.8;
+}
+
+/* ---------- планшет: боковая панель сворачивается до иконок ---------- */
+@media (max-width: 1080px) {
+  .adm {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .adm-side {
+    align-items: center;
+    padding-inline: 12px;
+  }
+
+  .adm-side .adm-logo {
+    padding-inline: 0;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .adm-logo small,
+  .adm-nav__link span,
+  .adm-side__site,
+  .adm-side__user,
+  .adm-side__out span {
+    display: none;
+  }
+
+  .adm-nav__link,
+  .adm-side__out {
+    justify-content: center;
+    width: 52px;
+    padding: 0;
+  }
+
+  .adm-hello__photo {
+    width: 136px;
+    border-radius: 68px 68px 16px 16px;
+  }
+
+  .adm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm-stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .adm-stat:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* ---------- телефон: верхняя строка и нижняя навигация ---------- */
+@media (max-width: 700px) {
+  .adm {
+    display: block;
+    padding-bottom: 80px;
+  }
+
+  .adm-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 var(--pad);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--a-black);
+  }
+
+  .adm-top .adm-logo {
+    font-size: 22px;
+  }
+
+  .adm-top__out {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--mut);
+    cursor: pointer;
+  }
+
+  .adm-top__out svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .adm-side {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+    height: auto;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--a-black);
+  }
+
+  .adm-side .adm-logo,
+  .adm-side__foot {
+    display: none;
+  }
+
+  .adm-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .adm-nav__link {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: auto;
+    min-height: 56px;
+    padding: 6px 2px;
+    border-radius: 16px;
+    font-size: 11.5px;
+  }
+
+  .adm-nav__link span {
+    display: block;
+  }
+
+  .adm-hello__photo {
+    display: none;
+  }
+
+  .adm-head {
+    margin-bottom: var(--a-s4);
+  }
+
+  .adm-stats {
+    margin-top: var(--a-s4);
+    border-radius: 20px;
+  }
+
+  .adm-stat {
+    padding: 28px 22px 26px;
+  }
+
+  .adm-stat b {
+    font-size: 40px;
+  }
+
+  .adm-actions {
+    margin-top: var(--a-s5);
+    gap: var(--a-s2);
+  }
+
+  .adm-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .adm-rows,
+  .adm-recent {
+    margin-top: var(--a-s6);
+  }
+
+  .adm-row {
+    gap: 24px;
+    margin-inline: -12px;
+    padding: 28px 24px;
+  }
+
+  .adm-row__arrow {
+    display: none;
+  }
+
+  .adm-notes {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-row:hover .adm-row__arrow {
+    transform: none;
+  }
+}
+
+/* ================= главная: одна цельная композиция ================= */
+.adm .adm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: var(--a-s4);
+  padding: clamp(32px, 4.4vw, 60px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 55% 80% at 92% -10%, rgba(255, 226, 190, 0.22), transparent 66%),
+    radial-gradient(ellipse 50% 70% at 0% 115%, rgba(182, 154, 121, 0.16), transparent 66%),
+    linear-gradient(180deg, #1a1612 0%, #0a0908 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 28px 60px rgba(30, 22, 14, 0.28);
+  color: #f7f1e8;
+}
+
+.adm .adm-hero .adm-hello {
+  margin-bottom: 0;
+}
+
+.adm .adm-hero .eyebrow {
+  color: #d4b58e;
+}
+
+.adm .adm-hero .adm-title {
+  color: #f7f1e8;
+}
+
+.adm .adm-hero .adm-lead {
+  color: rgba(247, 241, 232, 0.78);
+}
+
+.adm .adm-hero .adm-actions {
+  margin-top: 32px;
+}
+
+.adm .adm-hero .btn--soft {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+  color: #f7f1e8;
+}
+
+.adm .adm-hero .btn--soft:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* цифры лежат внутри той же карточки, отделены тонкой линией */
+.adm .adm-hero .adm-stats {
+  margin-top: clamp(36px, 4.4vw, 60px);
+  overflow: visible;
+  border-radius: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: none;
+  box-shadow: none;
+}
+
+.adm .adm-hero .adm-stat {
+  padding: 30px 24px 0 0;
+  border-left: 0;
+}
+
+.adm .adm-hero .adm-stat + .adm-stat {
+  padding-left: clamp(18px, 2.6vw, 36px);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adm .adm-hero .adm-stat:hover {
+  background: none;
+}
+
+.adm .adm-hero .adm-stat b {
+  font-size: clamp(38px, 4vw, 56px);
+}
+
+.adm .adm-hero .adm-stat span {
+  margin-top: 14px;
+  color: rgba(247, 241, 232, 0.9);
+}
+
+.adm .adm-hero .adm-stat__arrow {
+  top: 32px;
+  right: 8px;
+}
+
+.adm .adm-recent__lead {
+  margin: -8px 0 var(--a-s3);
+  font-size: var(--a-fs-small);
+  line-height: 1.55;
+  color: var(--a-soft);
+}
+
+/* панель выше и просторнее: больше воздуха внутри и между блоками */
+.adm .adm-hero {
+  min-height: clamp(520px, 62vh, 680px);
+  padding: clamp(44px, 5.6vw, 84px) clamp(32px, 4.6vw, 72px);
+}
+
+.adm .adm-hero .adm-actions {
+  margin-top: 44px;
+}
+
+.adm .adm-hero .adm-stats {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.adm .adm-hero .adm-stat {
+  padding-top: 38px;
+}
+
+@media (max-width: 700px) {
+  .adm .adm-hero {
+    min-height: 0;
+    padding: 34px 22px 30px;
+    border-radius: 22px;
+  }
+
+  .adm .adm-hero .adm-actions {
+    margin-top: 32px;
+  }
+
+  .adm .adm-hero .adm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 40px;
+  }
+
+  .adm .adm-hero .adm-stat {
+    padding: 24px 12px 0 0;
+  }
+
+  .adm .adm-hero .adm-stat + .adm-stat {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .adm .adm-hero .adm-stat:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ---- главная: естественный свет вместо одного светлого пятна ----
+   свет мягко падает сверху слева широкой полосой, низ чуть темнее, по краю тонкий блик и многослойная тень */
+.adm .adm-hero {
+  background:
+    radial-gradient(ellipse 130% 75% at 15% -25%, rgba(255, 238, 214, 0.13), transparent 62%),
+    radial-gradient(ellipse 90% 60% at 100% 0%, rgba(214, 184, 148, 0.06), transparent 70%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.42) 0%, transparent 45%),
+    linear-gradient(165deg, #2a211a 0%, #17120e 48%, #0b0908 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 228, 0.16),
+    inset 1px 0 0 rgba(255, 244, 228, 0.05),
+    inset 0 -40px 60px -40px rgba(0, 0, 0, 0.6),
+    0 2px 4px rgba(30, 22, 14, 0.14),
+    0 18px 36px -10px rgba(30, 22, 14, 0.3),
+    0 44px 80px -24px rgba(30, 22, 14, 0.38);
+}
+
+/* тёплый рассеянный отсвет у нижней кромки, как от стола */
+.adm .adm-hero::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -40%;
+  z-index: -1;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(196, 158, 112, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+/* цифры без подложки: чёткая строка под тонкой линией, ничего не размыто */
+.adm .adm-hero .adm-stats {
+  margin-inline: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.adm .adm-hero .adm-stat {
+  padding-top: 38px;
+}
