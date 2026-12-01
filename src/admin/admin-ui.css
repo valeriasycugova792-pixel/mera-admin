@@ -2514,3 +2514,71 @@ textarea.adm-input {
     filter: saturate(1) brightness(1.05);
   }
 }
+
+/* порядок позиций: на компьютере выпадающий список, на телефоне кнопки-плашки тем же шрифтом, что и остальное */
+.adm-sort-chips {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .adm-sort-chips {
+    display: block;
+  }
+
+  .adm-sort-select {
+    display: none;
+  }
+
+  /* галерея: крупное фото на всю ширину, затем пары квадратов, кнопки маленькие и внизу */
+  .adm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .adm-photo:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
+
+  .adm-photo:nth-child(3n + 1) .adm-photo__img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .adm-photo .adm-photo__img {
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+  }
+
+  .adm-photo:nth-child(3n + 1) .adm-photo__img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .adm-photo__num {
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+
+  .adm-photo__tools {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .adm-tool {
+    width: 34px;
+    height: 34px;
+  }
+
+  .adm-tool svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .adm-photo__foot {
+    margin-top: 12px;
+  }
+}

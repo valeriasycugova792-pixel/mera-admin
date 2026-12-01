@@ -136,7 +136,11 @@ export default function MenuAdminPage() {
               ]}
             />
           </div>
-          <label className="adm-sel">
+          <div className="adm-fgroup adm-sort-chips">
+            <span>Порядок</span>
+            <Chips label="Порядок" value={sort} onChange={setSort} items={SORTS.map((x) => ({ value: x.value, label: x.label }))} />
+          </div>
+          <label className="adm-sel adm-sort-select">
             <span>Порядок</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
               {SORTS.map((s) => (

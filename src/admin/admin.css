@@ -1181,3 +1181,55 @@
 .adm .adm-hero .adm-stat {
   padding-top: 38px;
 }
+
+/* ---- главная на телефоне: ровная тёмная панель, цифры не прижаты к линиям ---- */
+@media (max-width: 700px) {
+  .adm .adm-hero {
+    background:
+      radial-gradient(ellipse 150% 45% at 0% 0%, rgba(255, 238, 214, 0.1), transparent 62%),
+      linear-gradient(180deg, #1f1915 0%, #100d0b 55%, #0a0807 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 244, 228, 0.14), 0 20px 44px -16px rgba(30, 22, 14, 0.4);
+  }
+
+  .adm .adm-hero .adm-actions {
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .adm .adm-hero .adm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+
+  .adm .adm-hero .adm-stat,
+  .adm .adm-hero .adm-stat + .adm-stat {
+    padding: 0 12px 28px 0;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .adm .adm-hero .adm-stat:nth-child(even) {
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .adm .adm-hero .adm-stat:nth-child(n + 3) {
+    padding: 28px 12px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .adm .adm-hero .adm-stat:nth-child(4) {
+    padding-left: 20px;
+  }
+
+  .adm .adm-hero .adm-stat b {
+    font-size: 34px;
+  }
+
+  .adm .adm-hero .adm-stat span {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+}
